@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>URL Shortener</title>
+</head>
+<body>
+
+<h2>URL Shortener</h2>
+
+<input
+       type="text"
+       id="urlInput"
+       placeholder="Enter URL"
+       size="50">
+
+<button onclick="shortenUrl()">
+    Shorten URL
+</button>
+
+<br><br>
+
+<div id="result"></div>
+
+<script>
+
+async function shortenUrl() {
+
+    const originalUrl =
+        document.getElementById("urlInput").value;
+
+    const response =
+        await fetch("/api/urls", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                originalUrl: originalUrl
+            })
+        });
+
+    const data = await response.json();
+
+    document.getElementById("result").innerHTML =
+        "Short URL: " +
+        window.location.origin +
+        "/api/urls/" +
+        data.shortCode;
+}
+
+</script>
+
+</body>
+</html>
